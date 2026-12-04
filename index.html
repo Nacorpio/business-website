@@ -47,7 +47,6 @@
   </header>
 
   <main id="main">
-    <!-- Sections are added one stage at a time: hero, services, how-it-works, pricing, about, faq, contact -->
     <section id="top" class="hero">
       <div class="container">
         <div class="row align-items-center g-5">
@@ -156,7 +155,7 @@
                 <li>1 status page</li>
                 <li>Community support</li>
               </ul>
-              <a class="btn nw-btn nw-btn-outline w-100" href="#contact">Choose Hobby</a>
+              <a class="btn nw-btn nw-btn-outline w-100" href="#contact" data-plan="Hobby">Choose Hobby</a>
             </article>
           </div>
           <div class="col-lg-4">
@@ -172,7 +171,7 @@
                 <li>3 status pages</li>
                 <li>Email support</li>
               </ul>
-              <a class="btn nw-btn nw-btn-primary w-100" href="#contact">Choose Pro</a>
+              <a class="btn nw-btn nw-btn-primary w-100" href="#contact" data-plan="Pro">Choose Pro</a>
             </article>
           </div>
           <div class="col-lg-4">
@@ -187,7 +186,7 @@
                 <li>10 status pages</li>
                 <li>Priority support</li>
               </ul>
-              <a class="btn nw-btn nw-btn-outline w-100" href="#contact">Choose Scale</a>
+              <a class="btn nw-btn nw-btn-outline w-100" href="#contact" data-plan="Scale">Choose Scale</a>
             </article>
           </div>
         </div>
@@ -263,11 +262,78 @@
         </div>
       </div>
     </section>
-    <section id="contact" class="section section-alt"><!-- stage 4 --></section>
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <p class="section-label">// contact</p>
+            <h2 class="section-title">Tell us what to watch</h2>
+            <p class="section-lead mb-4">Ask about a plan, a migration or anything else. NodeWatch is fictional, so this form does not send anything.</p>
+            <ul class="contact-list list-unstyled">
+              <li><i class="bi bi-envelope" aria-hidden="true"></i>hello@nodewatch.example</li>
+              <li><i class="bi bi-clock" aria-hidden="true"></i>Replies within one business day</li>
+              <li><i class="bi bi-geo-alt" aria-hidden="true"></i>Remote team, servers in five regions</li>
+            </ul>
+          </div>
+          <div class="col-lg-7">
+            <!-- novalidate: js/contact.js shows our own error messages -->
+            <form id="contactForm" class="contact-form" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="contactName">Name</label>
+                  <input class="form-control" type="text" id="contactName" name="name" autocomplete="name" maxlength="60" required aria-describedby="contactNameError">
+                  <div class="invalid-feedback" id="contactNameError"></div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="contactEmail">Email</label>
+                  <input class="form-control" type="email" id="contactEmail" name="email" autocomplete="email" maxlength="100" required aria-describedby="contactEmailError">
+                  <div class="invalid-feedback" id="contactEmailError"></div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="contactPlan">Plan</label>
+                  <select class="form-select" id="contactPlan" name="plan">
+                    <option value="">Not sure yet</option>
+                    <option value="Hobby">Hobby</option>
+                    <option value="Pro">Pro</option>
+                    <option value="Scale">Scale</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="contactMessage">Message</label>
+                  <textarea class="form-control" id="contactMessage" name="message" rows="4" maxlength="1000" required aria-describedby="contactMessageError"></textarea>
+                  <div class="invalid-feedback" id="contactMessageError"></div>
+                </div>
+                <div class="col-12">
+                  <button class="btn nw-btn nw-btn-primary" type="submit" disabled>Send message</button>
+                  <p class="form-status mb-0" id="formStatus" role="status"></p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer><!-- stage 4 --></footer>
+  <footer class="nw-footer">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <a class="nw-logo" href="#top">&gt; nodewatch_</a>
+        <nav aria-label="Footer navigation">
+          <ul class="list-unstyled d-flex flex-wrap gap-3 mb-0">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="nw-footer-note">&copy; 2026 NodeWatch. A fictional company, built for a front-end course.</p>
+    </div>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/contact.js"></script>
 </body>
 </html>

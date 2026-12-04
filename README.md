@@ -19,19 +19,19 @@ Live site: https://nacorpio.github.io/business-website/
 - Pricing, with three plan cards
 - About, with the technology stack and key figures
 - FAQ
-
-The Contact section and the footer are not built yet.
+- Contact, with a form, and a footer
 
 ## Features
 
 - Collapsing navigation menu on small screens and an FAQ accordion (Bootstrap JavaScript)
+- Contact form with its own validation (`js/contact.js`); the plan buttons preselect that plan. It is a demo, so nothing is sent or saved
 - Responsive layout for desktop, tablet and mobile
 - Skip link, visible keyboard focus and support for reduced motion
 - Theme colors and fonts kept in one file, `css/variables.css`
 
 ## Technologies
 
-- HTML5 and CSS3
+- HTML5, CSS3 and plain JavaScript
 - Bootstrap 5.3 and Bootstrap Icons
 - Google Fonts (Inter and JetBrains Mono)
 
