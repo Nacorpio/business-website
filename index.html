@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NodeWatch | Managed hosting &amp; uptime monitoring</title>
+  <meta name="description" content="NodeWatch is a fictional managed hosting and uptime-monitoring service. Demo site built for a front-end course.">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Bootstrap first, so our own CSS can override it -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/hero.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <nav class="navbar navbar-expand-lg fixed-top nw-navbar" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand nw-logo" href="#top">&gt; nodewatch<span class="nw-cursor" aria-hidden="true">_</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <li class="nav-item"><span class="nw-status" role="status"><span class="nw-status-dot" aria-hidden="true"></span>all systems operational</span></li>
+            <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="#how-it-works">How it works</a></li>
+            <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+            <li class="nav-item"><a class="btn nw-btn nw-btn-outline" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Sections are added one stage at a time: hero, services, how-it-works, pricing, about, faq, contact -->
+    <section id="top" class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <p class="section-label">// managed hosting &amp; uptime monitoring</p>
+            <h1 class="hero-title">Your servers, <span class="text-accent">always watched.</span></h1>
+            <p class="hero-lead">NodeWatch hosts your apps and checks them every 30 seconds from five regions. If something breaks, you know before your users do.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a class="btn nw-btn nw-btn-primary" href="#contact">Get started</a>
+              <a class="btn nw-btn nw-btn-outline" href="#pricing">See pricing</a>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="terminal" aria-label="Terminal animation showing a deployment">
+              <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span><div class="terminal-title">deploy@nodewatch: ~/my-app</div></div>
+              <div class="terminal-body">
+                <p class="term-line term-cmd"><span class="prompt">$</span> <span class="typed">npm run launch</span></p>
+                <p class="term-line term-out">&gt; building project... <span class="ok">done</span></p>
+                <p class="term-line term-out">&gt; deploying to eu-north-1... <span class="ok">done</span></p>
+                <p class="term-line term-out">&gt; monitoring enabled <span class="ok">200 OK</span><span class="nw-cursor" aria-hidden="true">_</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Uptime strip: 30 days, one bar per day -->
+        <div class="uptime mt-5">
+          <div class="d-flex justify-content-between align-items-baseline mb-2">
+            <span class="uptime-title">api.example.com</span>
+            <span class="uptime-value">99.98% <span class="text-muted-nw">last 30 days</span></span>
+          </div>
+          <div class="uptime-bars" role="img" aria-label="Uptime for the last 30 days: 29 days fully operational, 1 day with a short outage">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span class="warn" title="Day 17: 4 min outage"></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="d-flex justify-content-between uptime-axis"><span>30 days ago</span><span>today</span></div>
+        </div>
+      </div>
+    </section>
+    <section id="services" class="section">
+      <div class="container">
+        <p class="section-label">// services</p>
+        <h2 class="section-title">Everything to keep your app online</h2>
+        <p class="section-lead">Four building blocks. Use one or all of them.</p>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <article class="nw-card h-100">
+              <span class="nw-badge"><span class="dot" aria-hidden="true"></span>operational</span>
+              <h3>Managed hosting</h3>
+              <p>Deploy from Git. We handle servers, TLS certificates, patches and scaling.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <article class="nw-card h-100">
+              <span class="nw-badge"><span class="dot" aria-hidden="true"></span>operational</span>
+              <h3>Uptime monitoring</h3>
+              <p>HTTP, ping and port checks every 30 seconds from five regions.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <article class="nw-card h-100">
+              <span class="nw-badge"><span class="dot" aria-hidden="true"></span>operational</span>
+              <h3>Status page</h3>
+              <p>A public page with live status and incident history, on your own domain.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <article class="nw-card h-100">
+              <span class="nw-badge"><span class="dot" aria-hidden="true"></span>operational</span>
+              <h3>Instant alerts</h3>
+              <p>Email, SMS and chat notifications the moment a check fails.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="how-it-works" class="section section-alt">
+      <div class="container">
+        <p class="section-label">// how it works</p>
+        <h2 class="section-title">Up and running in four steps</h2>
+        <p class="section-lead">No servers to configure. No agents to install.</p>
+        <ol class="row g-4 steps list-unstyled">
+          <li class="col-lg-3 step"><span class="step-num"><i class="bi bi-plug" aria-hidden="true"></i></span><h3>Connect</h3><p>Link your Git repository or enter the URL you want to monitor.</p></li>
+          <li class="col-lg-3 step"><span class="step-num"><i class="bi bi-sliders" aria-hidden="true"></i></span><h3>Configure</h3><p>Pick check intervals, regions and who gets alerted.</p></li>
+          <li class="col-lg-3 step"><span class="step-num"><i class="bi bi-activity" aria-hidden="true"></i></span><h3>Monitor</h3><p>We watch around the clock and keep a full history of every check.</p></li>
+          <li class="col-lg-3 step"><span class="step-num"><i class="bi bi-cup-hot" aria-hidden="true"></i></span><h3>Relax</h3><p>Get a message only when something needs you. Otherwise, silence.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section id="pricing" class="section">
+      <div class="container">
+        <p class="section-label">// pricing</p>
+        <h2 class="section-title">Simple plans, no surprises</h2>
+        <p class="section-lead">Every plan includes hosting basics and a public status page. Prices are fictional, for this demo site.</p>
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <article class="plan h-100">
+              
+              <h3 class="plan-name">Hobby</h3>
+              <pre class="plan-code" tabindex="0" aria-label="Hobby plan: 9 US dollars per month"><code>{
+  <span class="j-key">"plan"</span>: <span class="j-str">"Hobby"</span>,
+  <span class="j-key">"price"</span>: <span class="j-num">9</span>,
+  <span class="j-key">"currency"</span>: <span class="j-str">"USD"</span>,
+  <span class="j-key">"interval"</span>: <span class="j-str">"month"</span>,
+  <span class="j-key">"monitors"</span>: <span class="j-num">5</span>,
+  <span class="j-key">"checkEvery"</span>: <span class="j-str">"5m"</span>,
+  <span class="j-key">"alerts"</span>: [<span class="j-str">"email"</span>],
+  <span class="j-key">"statusPages"</span>: <span class="j-num">1</span>,
+  <span class="j-key">"support"</span>: <span class="j-str">"community"</span>
+}</code></pre>
+              <a class="btn nw-btn nw-btn-outline w-100" href="#contact">Choose Hobby</a>
+            </article>
+          </div>
+          <div class="col-lg-4">
+            <article class="plan plan-featured h-100">
+              <span class="plan-flag">most popular</span>
+              <h3 class="plan-name">Pro</h3>
+              <pre class="plan-code" tabindex="0" aria-label="Pro plan: 29 US dollars per month"><code>{
+  <span class="j-key">"plan"</span>: <span class="j-str">"Pro"</span>,
+  <span class="j-key">"price"</span>: <span class="j-num">29</span>,
+  <span class="j-key">"currency"</span>: <span class="j-str">"USD"</span>,
+  <span class="j-key">"interval"</span>: <span class="j-str">"month"</span>,
+  <span class="j-key">"monitors"</span>: <span class="j-num">50</span>,
+  <span class="j-key">"checkEvery"</span>: <span class="j-str">"30s"</span>,
+  <span class="j-key">"alerts"</span>: [<span class="j-str">"email"</span>, <span class="j-str">"sms"</span>, <span class="j-str">"chat"</span>],
+  <span class="j-key">"statusPages"</span>: <span class="j-num">3</span>,
+  <span class="j-key">"support"</span>: <span class="j-str">"email"</span>
+}</code></pre>
+              <a class="btn nw-btn nw-btn-primary w-100" href="#contact">Choose Pro</a>
+            </article>
+          </div>
+          <div class="col-lg-4">
+            <article class="plan h-100">
+              
+              <h3 class="plan-name">Scale</h3>
+              <pre class="plan-code" tabindex="0" aria-label="Scale plan: 79 US dollars per month"><code>{
+  <span class="j-key">"plan"</span>: <span class="j-str">"Scale"</span>,
+  <span class="j-key">"price"</span>: <span class="j-num">79</span>,
+  <span class="j-key">"currency"</span>: <span class="j-str">"USD"</span>,
+  <span class="j-key">"interval"</span>: <span class="j-str">"month"</span>,
+  <span class="j-key">"monitors"</span>: <span class="j-str">"unlimited"</span>,
+  <span class="j-key">"checkEvery"</span>: <span class="j-str">"10s"</span>,
+  <span class="j-key">"alerts"</span>: [<span class="j-str">"all"</span>],
+  <span class="j-key">"statusPages"</span>: <span class="j-num">10</span>,
+  <span class="j-key">"support"</span>: <span class="j-str">"priority"</span>
+}</code></pre>
+              <a class="btn nw-btn nw-btn-outline w-100" href="#contact">Choose Scale</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6">
+            <p class="section-label">// about</p>
+            <h2 class="section-title">Built by people who hate 3 a.m. pages</h2>
+            <p>NodeWatch started as a side project to keep a few small apps online. It grew into a service for teams that want reliable hosting without running an ops department.</p>
+            <p class="mb-0">We keep the stack boring and the alerts quiet: you hear from us only when something actually needs you.</p>
+          </div>
+          <div class="col-lg-6">
+            <p class="section-label">// built on</p>
+            <ul class="stack list-unstyled d-flex flex-wrap gap-2 mb-4">
+              <li><span class="stack-badge">Linux</span></li>
+              <li><span class="stack-badge">Docker</span></li>
+              <li><span class="stack-badge">Nginx</span></li>
+              <li><span class="stack-badge">PostgreSQL</span></li>
+              <li><span class="stack-badge">Prometheus</span></li>
+              <li><span class="stack-badge">Grafana</span></li>
+              <li><span class="stack-badge">Terraform</span></li>
+              <li><span class="stack-badge">GitHub Actions</span></li>
+            </ul>
+            <dl class="row stats mb-0">
+              <div class="col-4"><dt>99.98%</dt><dd>avg. uptime</dd></div>
+              <div class="col-4"><dt>5</dt><dd>check regions</dd></div>
+              <div class="col-4"><dt>&lt; 30s</dt><dd>alert time</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="faq" class="section">
+      <div class="container">
+        <p class="section-label">// faq</p>
+        <h2 class="section-title">Frequently asked questions</h2>
+        <div class="accordion nw-accordion mt-4" id="faqList">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">How often do you check my site?</button>
+            </h3>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqList">
+              <div class="accordion-body">Every 30 seconds on the Pro plan, every 10 seconds on Scale and every 5 minutes on Hobby. Checks run from five regions, so one network hiccup never triggers a false alarm.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Can I use my own domain for the status page?</button>
+            </h3>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqList">
+              <div class="accordion-body">Yes. Point a CNAME record at us and we issue and renew the TLS certificate automatically.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">What happens if I go over my monitor limit?</button>
+            </h3>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqList">
+              <div class="accordion-body">Nothing breaks. We keep checking everything and send you an email so you can upgrade when it suits you.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">Can I cancel any time?</button>
+            </h3>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqList">
+              <div class="accordion-body">Yes. Plans are monthly with no contract, and you can export your check history before you leave.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="section section-alt"><!-- stage 4 --></section>
+  </main>
+
+  <footer><!-- stage 4 --></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

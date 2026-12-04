@@ -1,0 +1,32 @@
+/* Design tokens: change the theme here, nowhere else. */
+:root {
+  /* Surfaces (GitHub-dark inspired grays) */
+  --bg: #0d1117;
+  --bg-elevated: #161b22;
+  --bg-card: #1c2128;
+  --border: #30363d;
+
+  /* Text */
+  --text: #c9d1d9;
+  --text-muted: #8b949e;
+  --text-strong: #f0f6fc;
+
+  /* Accent: neon cyan */
+  --accent: #22d3ee;
+  --accent-dim: #0e7490;
+  --accent-glow: 0 0 12px rgba(34, 211, 238, 0.45);
+  --accent-glow-strong: 0 0 22px rgba(34, 211, 238, 0.7);
+
+  /* Status colors */
+  --ok: #3fb950;
+  --warn: #d29922;
+
+  /* Fonts */
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Layout */
+  --radius: 0.5rem;
+  --section-pad: clamp(3.5rem, 8vw, 6rem);
+  --transition: 0.2s ease;
+}

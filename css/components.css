@@ -1,0 +1,190 @@
+/* Components: navbar, buttons, cards, pricing, form, accordion, footer. */
+
+/* ---------- Navbar ---------- */
+.nw-navbar {
+  background: rgba(13, 17, 23, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nw-logo {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Bootstrap's .navbar-brand:hover sets a dark color via its own variable; override it */
+.nw-navbar { --bs-navbar-brand-color: var(--accent); --bs-navbar-brand-hover-color: var(--text-strong); }
+.nw-logo:hover { text-shadow: none; }
+.nw-cursor { animation: blink 1s steps(1) infinite; }
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.nw-navbar .nav-link { color: var(--text-muted); font-size: 0.95rem; }
+.nw-navbar .nav-link:hover { color: var(--accent); text-shadow: var(--accent-glow); }
+.nw-navbar .navbar-toggler { border-color: var(--border); }
+
+/* Bootstrap's toggler icon is dark by default; make it light */
+.nw-navbar .navbar-toggler-icon { filter: invert(1); }
+
+/* ---------- Buttons ---------- */
+.nw-btn {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  border-radius: var(--radius);
+  padding: 0.55rem 1.1rem;
+  transition: var(--transition);
+}
+
+.nw-btn-primary { background: var(--accent); color: var(--bg); border: 1px solid var(--accent); }
+.nw-btn-primary:hover { box-shadow: var(--accent-glow-strong); color: var(--bg); background: var(--accent); }
+.nw-btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+
+/* Outline button fills with the accent on hover (no glow, no text shadow) */
+.nw-btn-outline:hover,
+.nw-btn-outline:focus-visible { background: var(--accent); color: var(--bg); text-shadow: none; box-shadow: none; }
+
+/* Compact version of the button when it sits in the navbar, to match the nav links */
+.nw-navbar .nw-btn { padding: 0.3rem 0.9rem; font-size: 0.9rem; line-height: 1.5; }
+
+/* Extra room left of the Contact button, only when the menu is laid out in a row (Bootstrap lg = 992px) */
+@media (min-width: 992px) {
+  .nw-navbar .nw-btn { margin-left: 1rem; }
+}
+
+/* ---------- Status pill (navbar) ---------- */
+.nw-status {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);
+  border: 1px solid var(--border); border-radius: 999px; padding: 0.2rem 0.7rem;
+  margin: 0.5rem 0; line-height: 1.2;
+}
+
+.nw-status-dot, .nw-badge .dot {
+  width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: var(--ok);
+  box-shadow: 0 0 6px var(--ok);
+}
+
+.nw-status-dot { animation: pulse 2s ease-in-out infinite; }
+
+@keyframes pulse { 50% { opacity: 0.35; } }
+
+/* ---------- Cards ---------- */
+.nw-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+  transition: var(--transition);
+}
+
+.nw-card:hover { border-color: var(--accent); box-shadow: var(--accent-glow); transform: translateY(-3px); }
+.nw-card h3 { font-size: 1.15rem; margin: 1rem 0 0.5rem; }
+.nw-card p { color: var(--text-muted); margin-bottom: 0; }
+
+.nw-badge {
+  display: inline-flex; align-items: center; gap: 0.65rem;
+  font-family: var(--font-mono); font-size: 0.72rem; color: var(--ok);
+  line-height: 1; /* inherited 1.65 adds uneven space and pushes the text off the dot's center */
+}
+
+/* ---------- How it works ---------- */
+.steps h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+.steps p { color: var(--text-muted); }
+
+.step-num {
+  display: block; font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; /* holds an icon (1em wide); arrow offsets below depend on this size */
+  color: var(--accent); text-shadow: var(--accent-glow); line-height: 1.2; margin-bottom: 1.1rem;
+}
+
+/* Arrows between steps. Single column below lg (arrow points down), one row on lg+ (arrow points right). */
+.step { position: relative; padding-bottom: 2.5rem; }
+.step:last-child { padding-bottom: 0; }
+
+.step:not(:last-child)::after {
+  content: "\2193"; /* ↓ */
+  content: "\2193" / ""; /* same, with empty alt text so screen readers skip it (newer browsers) */
+  position: absolute; left: 0.25rem; bottom: 0.4rem;
+  font-family: var(--font-mono); font-size: 1.5rem; line-height: 1;
+  color: var(--accent); text-shadow: var(--accent-glow);
+}
+
+@media (min-width: 992px) {
+  /* Stepper connector: a line from the end of one number to the start of the next, with an arrowhead.
+     ::after is the line, ::before is the arrowhead. Columns touch, and the gap is 0.75rem padding on each side. */
+  .step { padding-bottom: 0; }
+
+  .step:not(:last-child)::after {
+    content: "";
+    left: 3.4rem; right: calc(0.3rem + 9px); top: calc(0.9rem - 1px); bottom: auto; /* ends where the arrowhead starts */
+    height: 2px; transform: none;
+    background: linear-gradient(90deg, transparent, var(--accent-dim) 40%, var(--accent)); /* fades in from nothing */
+    text-shadow: none; box-shadow: none;
+  }
+
+  .step:not(:last-child)::before { /* solid triangle arrowhead, tip at right: 0.3rem */
+    content: "";
+    position: absolute; right: 0.3rem; top: calc(0.9rem - 6px);
+    width: 10px; height: 12px;
+    background: var(--accent);
+    clip-path: polygon(0 0, 100% 50%, 0 100%); /* a filter on this element would be clipped away too */
+  }
+}
+
+/* ---------- Pricing: plans styled as JSON code blocks ---------- */
+.plan {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.5rem; transition: var(--transition);
+}
+
+.plan:hover { border-color: var(--accent); box-shadow: var(--accent-glow); }
+.plan-featured { border-color: var(--accent-dim); box-shadow: 0 0 0 1px var(--accent-dim); }
+.plan-name { font-family: var(--font-mono); font-size: 1.1rem; margin-bottom: 1rem; }
+
+.plan-flag {
+  position: absolute; top: -0.7rem; right: 1rem;
+  background: var(--accent); color: var(--bg); font-family: var(--font-mono);
+  font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 999px;
+  transition: var(--transition);
+}
+/* The badge reacts when its plan card is hovered or contains focus */
+.plan:hover .plan-flag, .plan:focus-within .plan-flag { box-shadow: var(--accent-glow-strong); transform: translateY(-2px); }
+.plan-code {
+  flex: 1; margin: 0 0 1.25rem; padding: 1rem 0.85rem; overflow-x: auto;
+  background: #010409; border: 1px solid var(--border); border-radius: var(--radius);
+  font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.6; color: var(--text);
+}
+
+.plan-code code { color: inherit; font-size: inherit; }
+
+.j-key { color: #79c0ff; }
+.j-str { color: #a5d6ff; }
+.j-num { color: var(--accent); font-weight: 700; }
+
+/* ---------- About ---------- */
+.stack-badge {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text);
+  border: 1px solid var(--border); background: var(--bg-card); border-radius: 999px; padding: 0.25rem 0.8rem;
+  transition: var(--transition);
+}
+
+.stack-badge:hover { border-color: var(--accent); color: var(--accent); }
+.stats dt { font-family: var(--font-mono); font-size: 1.6rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stats dd { color: var(--text-muted); font-size: 0.85rem; margin: 0; }
+
+/* ---------- FAQ accordion (Bootstrap variables recolored for the dark theme) ---------- */
+.nw-accordion {
+  --bs-accordion-bg: var(--bg-card);
+  --bs-accordion-color: var(--text-muted);
+  --bs-accordion-border-color: var(--border);
+  --bs-accordion-btn-color: var(--text-strong);
+  --bs-accordion-btn-bg: var(--bg-card);
+  --bs-accordion-active-color: var(--accent);
+  --bs-accordion-active-bg: var(--bg-elevated);
+  --bs-accordion-btn-focus-box-shadow: var(--accent-glow);
+  --bs-accordion-btn-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%238b949e'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2322d3ee'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+  max-width: 48rem;
+}
+
+.nw-accordion .accordion-button { font-family: var(--font-mono); font-size: 0.95rem; }
+.nw-accordion .accordion-item { border-color: var(--border); }

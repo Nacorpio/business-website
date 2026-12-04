@@ -1,0 +1,70 @@
+/* Hero: grid background, terminal box, typing animation, uptime strip. */
+.hero { position: relative; padding-top: 8rem; padding-bottom: var(--section-pad); }
+.hero > .container { position: relative; } /* keeps content above the grid layer */
+
+/* Faint grid on its own layer, so the fade-out mask only affects the grid, not the content */
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: linear-gradient(#000 40%, transparent);
+  mask-image: linear-gradient(#000 40%, transparent);
+}
+
+.hero-title { font-size: clamp(2.25rem, 6vw, 3.5rem); margin-bottom: 1rem; }
+.hero-lead { color: var(--text-muted); font-size: 1.1rem; max-width: 34rem; margin-bottom: 1.75rem; }
+
+/* ---------- Terminal ---------- */
+.terminal {
+  background: #010409; border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.15), var(--accent-glow);
+  font-family: var(--font-mono); font-size: 0.8rem; overflow: hidden;
+}
+
+.terminal-bar { background: var(--bg-elevated); padding: 0.55rem 0.75rem; display: flex; gap: 0.4rem; border-bottom: 1px solid var(--border); }
+.terminal-bar span { width: 10px; height: 10px; border-radius: 50%; background: var(--border); transition: var(--transition); }
+
+/* Title is centered in the bar; the right margin balances the width of the three dots on the left */
+.terminal-title {
+  flex: 1; text-align: center; margin-right: 2.7rem;
+  font-size: 0.72rem; line-height: 10px; color: var(--text-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Window buttons light up in their classic colors (close, minimize, maximize) on hover */
+.terminal-bar span:nth-child(1):hover { background: #ff5f56; box-shadow: 0 0 8px #ff5f56; }
+.terminal-bar span:nth-child(2):hover { background: #ffbd2e; box-shadow: 0 0 8px #ffbd2e; }
+.terminal-bar span:nth-child(3):hover { background: #27c93f; box-shadow: 0 0 8px #27c93f; }
+.terminal-body { padding: 1rem 1.1rem; min-height: 9rem; }
+.term-line { margin: 0 0 0.4rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; }
+.term-cmd { color: var(--text-strong); }
+.prompt { color: var(--accent); }
+.ok { color: var(--ok); }
+
+/* Typing effect: width grows in 14 steps (one per character of "npm run launch").
+   The output lines then fade in one after another. */
+.typed {
+  display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom;
+  width: 14ch; animation: typing 1.6s steps(14) 0.3s both;
+}
+
+@keyframes typing { from { width: 0; } to { width: 14ch; } }
+
+.term-out { opacity: 0; animation: reveal 0.3s ease forwards; }
+.term-out:nth-of-type(2) { animation-delay: 2.1s; }
+.term-out:nth-of-type(3) { animation-delay: 2.7s; }
+.term-out:nth-of-type(4) { animation-delay: 3.3s; }
+
+@keyframes reveal { to { opacity: 1; } }
+
+/* ---------- Uptime strip ---------- */
+.uptime { max-width: 100%; }
+.uptime-title { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-strong); }
+.uptime-value { font-family: var(--font-mono); font-size: 0.85rem; color: var(--ok); font-variant-numeric: tabular-nums; }
+.uptime-bars { display: flex; gap: 3px; height: 34px; }
+.uptime-bars span { flex: 1; background: var(--ok); border-radius: 2px; opacity: 0.85; transition: var(--transition); }
+.uptime-bars span:hover { opacity: 1; box-shadow: 0 0 8px var(--ok); }
+.uptime-bars span.warn { background: var(--warn); }
+.uptime-axis { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); margin-top: 0.4rem; }
