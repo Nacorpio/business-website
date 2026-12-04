@@ -16,7 +16,7 @@ Live site: https://nacorpio.github.io/business-website/
 - Home, with an animated terminal and a 30-day uptime strip
 - Services
 - How it works, in four steps
-- Pricing, with three plans styled as JSON
+- Pricing, with three plan cards
 - About, with the technology stack and key figures
 - FAQ
 
